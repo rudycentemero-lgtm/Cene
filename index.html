@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cene della settimana</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cene">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1F5C45">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F0;--ink:#16221C;--mut:#5B6B62;--card:#FFFFFF;--line:#CFDAD3;--acc:#1F5C45;--hi:#E8A317;--bad:#B3361F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A15;--ink:#E7EFEA;--mut:#93A59B;--card:#18251E;--line:#2B3B32;--acc:#6FCB9F;--hi:#F0B840;--bad:#F0806A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101A15;--ink:#E7EFEA;--mut:#93A59B;--card:#18251E;--line:#2B3B32;--acc:#6FCB9F;--hi:#F0B840;--bad:#F0806A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:32px 0 10px;font-weight:600}
+h3{font-size:.95rem;margin:18px 0 4px;color:var(--acc);font-weight:600}
+p.s{color:var(--mut);margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#tot{font-size:2.2rem;font-weight:800}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+#bar{height:100%;transition:width .25s}
+label.b{color:var(--mut);font-size:.9rem}
+input[type=number]{width:70px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:90px 1fr;gap:2px 8px}
+summary::-webkit-details-marker{display:none}
+summary b{color:var(--acc)}
+summary small{grid-column:2;color:var(--mut)}
+.in{padding:0 14px 14px}
+select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.in ul,.in ol{margin:6px 0 10px;padding-left:20px}
+.in li{margin:3px 0}
+.in h4{margin:10px 0 0;font-size:.9rem;color:var(--mut)}
+#list label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+#list label span{flex:1}
+#list label em{font-style:normal;color:var(--mut)}
+#list label.d span,#list label.d em{text-decoration:line-through;opacity:.5}
+#list input{width:20px;height:20px;accent-color:var(--acc)}
+button{font:inherit;margin-top:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.note{color:var(--mut);font-size:.85rem;margin-top:12px}
+</style></head>
+<body><main>
+<h1>Cene della settimana</h1>
+<p class="s">Scegli le cene, controlla il costo e porta la lista in negozio.</p>
+
+<div class="box">
+  <div class="row"><span id="tot">€ 0</span><label class="b">Budget cene € <input type="number" id="bud" min="1" onchange="S.budget=Math.max(1,+this.value||80);save();render()"></label></div>
+  <div class="track"><div id="bar"></div></div>
+  <div id="diff"></div>
+</div>
+
+<h2>Il piano</h2>
+<div id="days"></div>
+
+<h2>Lista della spesa</h2>
+<div class="box" id="list"></div>
+<button onclick="S.done={};save();render()">Azzera le spunte</button>
+<p class="note">Prezzi stimati per 4 persone. Sale, olio e pepe non sono in lista.</p>
+</main>
+<script>
+const R=[
+{n:"Pasta al pomodoro e mozzarella",t:20,c:5,i:["Pasta|360|g|Dispensa","Passata di pomodoro|500|g|Dispensa","Mozzarella|250|g|Frigo","Basilico|1|mazzetto|Frutta e verdura","Cipolla|1|pz|Frutta e verdura"],s:["Soffriggi la cipolla tritata in olio per 5 minuti.","Aggiungi la passata e il sale, poi cuoci 15 minuti.","Cuoci la pasta al dente e scolala.","Mescola col sugo, aggiungi la mozzarella a cubetti e il basilico."]},
+{n:"Pollo alla piastra con patate al forno",t:45,c:9,i:["Petto di pollo|600|g|Carne e pesce","Patate|900|g|Frutta e verdura","Rosmarino|1|mazzetto|Frutta e verdura","Limone|1|pz|Frutta e verdura"],s:["Taglia le patate a spicchi, condiscile con olio, sale e rosmarino e inforna a 200 °C per 40 minuti.","Taglia il pollo a fette sottili e battile.","Cuocile 4 minuti per lato su una piastra ben calda.","Servi con un po’ di succo di limone."]},
+{n:"Frittata di zucchine con insalata",t:25,c:6,i:["Uova|8|pz|Frigo","Zucchine|500|g|Frutta e verdura","Parmigiano|60|g|Frigo","Insalata|1|busta|Frutta e verdura"],s:["Taglia le zucchine a rondelle e saltale 8 minuti in padella.","Sbatti le uova con parmigiano e sale.","Versale sulle zucchine e cuoci a fuoco basso, col coperchio, 6 minuti per lato.","Servi con l’insalata."]},
+{n:"Risotto allo zafferano",t:35,c:7,i:["Riso carnaroli|320|g|Dispensa","Zafferano|1|bustina|Dispensa","Brodo o dado|1|l|Dispensa","Parmigiano|60|g|Frigo","Burro|40|g|Frigo","Cipolla|1|pz|Frutta e verdura"],s:["Soffriggi la cipolla tritata nel burro.","Tosta il riso per 2 minuti.","Aggiungi il brodo caldo poco alla volta per 16 minuti, mescolando.","A metà cottura unisci lo zafferano.","Manteca con burro e parmigiano."]},
+{n:"Polpette al sugo con purè",t:50,c:10,i:["Macinato misto|500|g|Carne e pesce","Uova|1|pz|Frigo","Pangrattato|60|g|Dispensa","Parmigiano|40|g|Frigo","Passata di pomodoro|500|g|Dispensa","Patate|800|g|Frutta e verdura","Latte|150|ml|Frigo","Burro|30|g|Frigo"],s:["Impasta carne, uovo, pangrattato, parmigiano e sale.","Forma polpette grandi come una noce.","Cuocile 20 minuti nella passata a fuoco dolce.","Lessa le patate 25 minuti, schiacciale con latte e burro.","Servi insieme."]},
+{n:"Pizza margherita in casa",t:90,c:6,i:["Farina 00|500|g|Dispensa","Lievito secco|1|bustina|Dispensa","Passata di pomodoro|300|g|Dispensa","Mozzarella|400|g|Frigo","Basilico|1|mazzetto|Frutta e verdura"],s:["Impasta farina, 300 ml di acqua tiepida, lievito, sale e un filo d’olio per 10 minuti.","Fai lievitare coperto per 1 ora.","Stendi in teglia, condisci con la passata e inforna a 250 °C per 10 minuti.","Aggiungi mozzarella e basilico e cuoci altri 5 minuti."]},
+{n:"Merluzzo al forno con verdure",t:35,c:12,i:["Filetti di merluzzo|600|g|Carne e pesce","Pomodorini|300|g|Frutta e verdura","Zucchine|300|g|Frutta e verdura","Olive nere|50|g|Dispensa"],s:["Taglia zucchine e pomodorini.","Disponili in teglia con olio e sale.","Appoggia il merluzzo sopra e aggiungi le olive.","Inforna a 190 °C per 20 minuti."]},
+{n:"Spaghetti alla carbonara",t:25,c:7,i:["Spaghetti|360|g|Dispensa","Guanciale|150|g|Carne e pesce","Uova|3|pz|Frigo","Pecorino|60|g|Frigo"],s:["Rosola il guanciale a dadini, senza olio.","Sbatti uova e pecorino con pepe.","Scola la pasta al dente tenendo un mestolo della sua acqua.","Mescola la pasta con guanciale e crema di uova fuori dal fuoco, allungando con l’acqua."]},
+{n:"Minestrone con pasta",t:40,c:6,i:["Carote|3|pz|Frutta e verdura","Patate|300|g|Frutta e verdura","Zucchine|300|g|Frutta e verdura","Pasta piccola|200|g|Dispensa","Fagioli cannellini|1|latta|Dispensa","Parmigiano|40|g|Frigo"],s:["Taglia le verdure a dadini.","Cuocile in 1,5 l d’acqua salata per 25 minuti.","Aggiungi i fagioli e la pasta e cuoci 10 minuti.","Servi con il parmigiano."]},
+{n:"Hamburger con patatine al forno",t:35,c:11,i:["Macinato di manzo|600|g|Carne e pesce","Panini|4|pz|Dispensa","Patate|800|g|Frutta e verdura","Pomodori|2|pz|Frutta e verdura","Insalata|1|busta|Frutta e verdura","Formaggio a fette|4|pz|Frigo"],s:["Taglia le patate a bastoncini e inforna a 220 °C per 30 minuti con olio e sale.","Forma 4 hamburger e cuocili 4 minuti per lato.","Scalda i panini.","Farcisci con insalata, pomodoro e formaggio."]}
+];
+const D=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
+const REP=["Frutta e verdura","Carne e pesce","Frigo","Dispensa"];
+let S={plan:[0,1,8,4,2,5,6],budget:80,done:{}},openDay=0;
+try{const x=JSON.parse(localStorage.getItem("cene")||"null");if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem("cene",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const P=s=>{const [n,q,u,r]=s.split("|");return{n,q:+q,u,r}};
+const fmt=(q,u)=>(Math.round(q*10)/10)+(u==="pz"?"":" "+u);
+function render(){
+  const tot=S.plan.reduce((a,i)=>a+R[i].c,0),d=S.budget-tot,col=d>=0?"var(--acc)":"var(--bad)";
+  $("tot").textContent="€ "+tot;
+  $("diff").textContent=d>=0?"Restano € "+d+" sul budget":"€ "+(-d)+" oltre il budget";
+  $("diff").style.color=col;
+  $("bar").style.width=Math.min(100,tot/S.budget*100)+"%";
+  $("bar").style.background=col;
+  $("days").innerHTML=S.plan.map((ri,di)=>{const r=R[ri];
+    return `<details ${di===openDay?"open":""} ontoggle="if(this.open)openDay=${di};else if(openDay===${di})openDay=-1"><summary><b>${D[di]}</b><span>${r.n}</span><small>${r.t} min · € ${r.c}</small></summary><div class="in">
+    <select aria-label="Piatto di ${D[di]}" onchange="S.plan[${di}]=+this.value;openDay=${di};save();render()">${R.map((x,i)=>`<option value="${i}" ${i===ri?"selected":""}>${x.n}</option>`).join("")}</select>
+    <h4>Ingredienti</h4><ul>${r.i.map(s=>{const x=P(s);return `<li>${x.n}: ${fmt(x.q,x.u)}</li>`}).join("")}</ul>
+    <h4>Preparazione</h4><ol>${r.s.map(s=>`<li>${s}</li>`).join("")}</ol></div></details>`}).join("");
+  const m={};
+  S.plan.forEach(i=>R[i].i.forEach(s=>{const x=P(s),k=x.n+"|"+x.u;(m[k]=m[k]||{n:x.n,u:x.u,r:x.r,q:0}).q+=x.q}));
+  const g={};Object.values(m).forEach(x=>(g[x.r]=g[x.r]||[]).push(x));
+  $("list").innerHTML=REP.filter(r=>g[r]).map(r=>`<h3>${r}</h3>`+g[r].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>{const k=x.n+x.u,c=S.done[k];
+    return `<label class="${c?"d":""}"><input type="checkbox" ${c?"checked":""} onchange="S.done['${k}']=this.checked;save();render()"><span>${x.n}</span><em>${fmt(x.q,x.u)}</em></label>`}).join("")).join("");
+}
+$("bud").value=S.budget;
+render();
+</script>
+</body></html>
