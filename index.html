@@ -12,47 +12,56 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF3F0;--ink:#16221C;--mut:#5B6B62;--card:#FFFFFF;--line:#CFDAD3;--acc:#1F5C45;--hi:#E8A317;--bad:#B3361F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A15;--ink:#E7EFEA;--mut:#93A59B;--card:#18251E;--line:#2B3B32;--acc:#6FCB9F;--hi:#F0B840;--bad:#F0806A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101A15;--ink:#E7EFEA;--mut:#93A59B;--card:#18251E;--line:#2B3B32;--acc:#6FCB9F;--hi:#F0B840;--bad:#F0806A;color-scheme:dark}
+:root{--bg:#EAF1EC;--tile:rgba(31,92,69,.07);--ink:#15211B;--mut:#5A6B61;--card:#FFFFFF;--line:#D3DED7;--acc:#1F5C45;--hi:#E8A317;--bad:#B3361F;--hero:#1F5C45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1914;--tile:rgba(255,255,255,.04);--ink:#E7EFEA;--mut:#93A59B;--card:#18251E;--line:#2B3B32;--acc:#6FCB9F;--hi:#F0B840;--bad:#F0806A;--hero:#1B4637;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1914;--tile:rgba(255,255,255,.04);--ink:#E7EFEA;--mut:#93A59B;--card:#18251E;--line:#2B3B32;--acc:#6FCB9F;--hi:#F0B840;--bad:#F0806A;--hero:#1B4637;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:2rem;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
-h2{font-size:1.15rem;margin:32px 0 10px;font-weight:600}
-h3{font-size:.95rem;margin:18px 0 4px;color:var(--acc);font-weight:600}
-p.s{color:var(--mut);margin:0 0 18px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-#tot{font-size:2.2rem;font-weight:800}
-.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
-#bar{height:100%;transition:width .25s}
-label.b{color:var(--mut);font-size:.9rem}
-input[type=number]{width:70px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:90px 1fr;gap:2px 8px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--tile) 1px,transparent 1px),linear-gradient(90deg,var(--tile) 1px,transparent 1px);background-size:34px 34px;color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:22px 16px 56px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.plate{flex:none;width:60px;height:60px;border-radius:50%;background:var(--card);border:5px solid var(--hi);display:grid;place-items:center;font-size:1.9rem;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.1}
+p.s{color:var(--mut);margin:4px 0 0}
+h2{font-size:1.2rem;margin:34px 0 12px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:20px 0 2px;font-weight:600;color:var(--acc)}
+.hero{background:var(--hero);color:#F4F8F5;border-radius:22px;padding:18px 18px 16px;box-shadow:0 8px 22px rgba(31,92,69,.25)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#tot{font-size:2.6rem;font-weight:800;line-height:1}
+label.b{font-size:.9rem;opacity:.9}
+.hero input{width:66px;font:inherit;font-weight:600;padding:6px 8px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;text-align:center}
+.track{height:12px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden;margin:14px 0 8px}
+#bar{height:100%;border-radius:8px;transition:width .3s}
+#diff{font-weight:600}
+details{background:var(--card);border-radius:18px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:52px 1fr;gap:0 14px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary b{color:var(--acc)}
-summary small{grid-column:2;color:var(--mut)}
-.in{padding:0 14px 14px}
-select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:10px}
-.in ul,.in ol{margin:6px 0 10px;padding-left:20px}
-.in li{margin:3px 0}
-.in h4{margin:10px 0 0;font-size:.9rem;color:var(--mut)}
-#list label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.dot{grid-row:1/3;position:relative;width:52px;height:52px;border-radius:50%;background:var(--bg);color:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800}
+.dot s{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--hi);border:2px solid var(--card)}
+details[open] .dot{background:var(--acc);color:var(--card)}
+.nm{font-weight:600}
+summary small{color:var(--mut)}
+.in{padding:2px 16px 16px}
+select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:6px}
+.in h4{margin:14px 0 6px;font-size:.9rem;color:var(--mut);font-weight:600}
+.in ul{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.in ul li{background:var(--bg);padding:5px 11px;border-radius:20px;font-size:.88rem}
+.in ol{counter-reset:s;list-style:none;padding:0;margin:0}
+.in ol li{counter-increment:s;display:flex;gap:10px;margin:9px 0}
+.in ol li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.box{background:var(--card);border-radius:18px;padding:6px 16px 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#list label{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
 #list label span{flex:1}
-#list label em{font-style:normal;color:var(--mut)}
-#list label.d span,#list label.d em{text-decoration:line-through;opacity:.5}
-#list input{width:20px;height:20px;accent-color:var(--acc)}
-button{font:inherit;margin-top:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#list label em{font-style:normal;color:var(--mut);font-size:.9rem}
+#list label.d span,#list label.d em{text-decoration:line-through;opacity:.45}
+#list input{width:22px;height:22px;accent-color:var(--acc)}
+button{font:inherit;font-weight:600;margin-top:16px;padding:10px 16px;border-radius:12px;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.note{color:var(--mut);font-size:.85rem;margin-top:12px}
+.note{color:var(--mut);font-size:.85rem;margin-top:14px}
 </style></head>
 <body><main>
-<h1>Cene della settimana</h1>
-<p class="s">Scegli le cene, controlla il costo e porta la lista in negozio.</p>
+<header><div class="plate">🍝</div><div><h1>Cene della settimana</h1><p class="s">Per 4 a tavola</p></div></header>
 
-<div class="box">
+<div class="hero">
   <div class="row"><span id="tot">€ 0</span><label class="b">Budget cene € <input type="number" id="bud" min="1" onchange="S.budget=Math.max(1,+this.value||80);save();render()"></label></div>
   <div class="track"><div id="bar"></div></div>
   <div id="diff"></div>
@@ -81,7 +90,7 @@ const R=[
 ];
 const D=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
 const REP=["Frutta e verdura","Carne e pesce","Frigo","Dispensa"];
-let S={plan:[0,1,8,4,2,5,6],budget:80,done:{}},openDay=0;
+let S={plan:[0,1,8,4,2,5,6],budget:80,done:{}},T=(new Date().getDay()+6)%7,openDay=T,E=["🍝","🍗","🍳","🥘","🍖","🍕","🐟","🥓","🥣","🍔"],IC={"Frutta e verdura":"🥬","Carne e pesce":"🥩","Frigo":"🧀","Dispensa":"🥫"};
 try{const x=JSON.parse(localStorage.getItem("cene")||"null");if(x)S=Object.assign(S,x)}catch(e){}
 const save=()=>{try{localStorage.setItem("cene",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -91,18 +100,18 @@ function render(){
   const tot=S.plan.reduce((a,i)=>a+R[i].c,0),d=S.budget-tot,col=d>=0?"var(--acc)":"var(--bad)";
   $("tot").textContent="€ "+tot;
   $("diff").textContent=d>=0?"Restano € "+d+" sul budget":"€ "+(-d)+" oltre il budget";
-  $("diff").style.color=col;
+  $("diff").style.color=d>=0?"#BFEBD3":"#FFB4A2";
   $("bar").style.width=Math.min(100,tot/S.budget*100)+"%";
-  $("bar").style.background=col;
+  $("bar").style.background=d>=0?"var(--hi)":"#FF8A70";
   $("days").innerHTML=S.plan.map((ri,di)=>{const r=R[ri];
-    return `<details ${di===openDay?"open":""} ontoggle="if(this.open)openDay=${di};else if(openDay===${di})openDay=-1"><summary><b>${D[di]}</b><span>${r.n}</span><small>${r.t} min · € ${r.c}</small></summary><div class="in">
+    return `<details ${di===openDay?"open":""} ontoggle="if(this.open)openDay=${di};else if(openDay===${di})openDay=-1"><summary><i class="dot">${D[di].slice(0,3)}${di===T?"<s></s>":""}</i><span class="nm">${E[ri]} ${r.n}</span><small>${r.t} min · € ${r.c}</small></summary><div class="in">
     <select aria-label="Piatto di ${D[di]}" onchange="S.plan[${di}]=+this.value;openDay=${di};save();render()">${R.map((x,i)=>`<option value="${i}" ${i===ri?"selected":""}>${x.n}</option>`).join("")}</select>
     <h4>Ingredienti</h4><ul>${r.i.map(s=>{const x=P(s);return `<li>${x.n}: ${fmt(x.q,x.u)}</li>`}).join("")}</ul>
     <h4>Preparazione</h4><ol>${r.s.map(s=>`<li>${s}</li>`).join("")}</ol></div></details>`}).join("");
   const m={};
   S.plan.forEach(i=>R[i].i.forEach(s=>{const x=P(s),k=x.n+"|"+x.u;(m[k]=m[k]||{n:x.n,u:x.u,r:x.r,q:0}).q+=x.q}));
   const g={};Object.values(m).forEach(x=>(g[x.r]=g[x.r]||[]).push(x));
-  $("list").innerHTML=REP.filter(r=>g[r]).map(r=>`<h3>${r}</h3>`+g[r].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>{const k=x.n+x.u,c=S.done[k];
+  $("list").innerHTML=REP.filter(r=>g[r]).map(r=>`<h3>${IC[r]} ${r}</h3>`+g[r].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>{const k=x.n+x.u,c=S.done[k];
     return `<label class="${c?"d":""}"><input type="checkbox" ${c?"checked":""} onchange="S.done['${k}']=this.checked;save();render()"><span>${x.n}</span><em>${fmt(x.q,x.u)}</em></label>`}).join("")).join("");
 }
 $("bud").value=S.budget;
